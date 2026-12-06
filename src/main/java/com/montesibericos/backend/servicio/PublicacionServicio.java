@@ -17,6 +17,10 @@ public class PublicacionServicio {
         return publicacionRepositorio.save(publicacion);
     }
 
+    public List<Publicacion> obtenerTodos() {
+        return publicacionRepositorio.findAll();
+    }
+
     public List<Publicacion> obtenerTodas() {
         return publicacionRepositorio.findAll();
     }

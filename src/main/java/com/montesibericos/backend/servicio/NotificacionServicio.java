@@ -17,6 +17,11 @@ public class NotificacionServicio {
         return notificacionRepositorio.save(notificacion);
     }
 
+    public Notificacion obtenerPorId(Long id) {
+        return notificacionRepositorio.findById(id)
+                .orElseThrow(() -> new RuntimeException("Notificacion no encontrada con id: " + id));
+    }
+
     public List<Notificacion> obtenerPorUsuario(Long idUsuario) {
         return notificacionRepositorio.findByUsuario_IdUsuario(idUsuario);
     }

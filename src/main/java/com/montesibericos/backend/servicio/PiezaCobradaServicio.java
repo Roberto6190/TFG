@@ -17,6 +17,10 @@ public class PiezaCobradaServicio {
         return piezaCobradaRepositorio.save(pieza);
     }
 
+    public List<PiezaCobrada> obtenerTodos() {
+        return piezaCobradaRepositorio.findAll();
+    }
+
     public List<PiezaCobrada> obtenerPorJornada(Long idJornada) {
         return piezaCobradaRepositorio.findByJornada_IdJornada(idJornada);
     }

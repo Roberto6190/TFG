@@ -17,6 +17,14 @@ public class JornadaServicio {
         return jornadaRepositorio.save(jornada);
     }
 
+    public List<Jornada> obtenerTodos() {
+        return jornadaRepositorio.findAll();
+    }
+
+    public List<Jornada> obtenerPendientesSincronizar(Long idUsuario) {
+        return jornadaRepositorio.findByUsuario_IdUsuarioAndSincronizada(idUsuario, 0);
+    }
+
     public List<Jornada> obtenerPorUsuario(Long idUsuario) {
         return jornadaRepositorio.findByUsuario_IdUsuario(idUsuario);
     }

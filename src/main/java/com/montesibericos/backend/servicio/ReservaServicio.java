@@ -17,13 +17,17 @@ public class ReservaServicio {
         return reservaRepositorio.save(reserva);
     }
 
+    public List<Reserva> obtenerTodos() {
+        return reservaRepositorio.findAll();
+    }
+
     public List<Reserva> obtenerPorUsuario(Long idUsuario) {
         return reservaRepositorio.findByUsuario_IdUsuario(idUsuario);
     }
 
     public Reserva obtenerPorId(Long id) {
         return reservaRepositorio.findById(id)
-                .orElseThrow(() -> new RuntimeException("Reserva no encontrada"));
+                .orElseThrow(() -> new RuntimeException("Reserva no encontrada con id: " + id));
     }
 
     public Reserva actualizar(Long id, Reserva datosNuevos) {

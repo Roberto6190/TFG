@@ -1,7 +1,6 @@
 package com.montesibericos.backend.repositorio;
 
 import com.montesibericos.backend.tablas.Jornada;
-import com.montesibericos.backend.tablas.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
@@ -12,5 +11,5 @@ public interface JornadaRepositorio extends JpaRepository<Jornada, Long> {
     List<Jornada> findByUsuario_IdUsuario(Long usuarioIdUsuario);
 
     // Jornadas pendientes de sincronizar (modo offline)
-    List<Jornada> findByUsuarioAndSincronizada(Usuario usuario, Integer sincronizada);
+    List<Jornada> findByUsuario_IdUsuarioAndSincronizada(Long idUsuario, Integer sincronizada);
 }

@@ -2,7 +2,6 @@ package com.montesibericos.backend.servicio;
 
 import com.montesibericos.backend.tablas.Permisos;
 import com.montesibericos.backend.repositorio.PermisosRepositorio;
-import com.montesibericos.backend.tablas.Usuario;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -16,8 +15,6 @@ public class PermisosServicio {
 
     @Autowired
     private PermisosRepositorio permisosRepositorio;
-
-    // ─── CRUD ────────────────────────────────────────────────────
 
     public Permisos crear(Permisos permiso) {
         return permisosRepositorio.save(permiso);
@@ -46,15 +43,15 @@ public class PermisosServicio {
         permisosRepositorio.deleteById(id);
     }
 
-    // ─── SCHEDULER ───────────────────────────────────────────────
-    // Se ejecuta todos los días a las 8:00 AM automáticamente
-
     @Scheduled(cron = "0 0 8 * * *")
     public void comprobarCaducidades() {
         LocalDate hoy = LocalDate.now();
-        List<Permisos> todosLosPermisos = permisosRepositorio.findAll();
 
-        for (Permisos permiso : todosLosPermisos) {
+        // Solo carga los permisos que caducan en los próximos 31 días (no todos)
+        List<Permisos> proximosACaducar = permisosRepositorio
+                .findByFechaCaducidadBetween(hoy, hoy.plusDays(31));
+
+        for (Permisos permiso : proximosACaducar) {
             long diasRestantes = ChronoUnit.DAYS.between(hoy, permiso.getFechaCaducidad());
 
             if (diasRestantes == 30 && permiso.getNotificacionTreintaDias() == 0) {

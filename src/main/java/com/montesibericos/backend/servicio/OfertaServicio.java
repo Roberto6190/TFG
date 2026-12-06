@@ -17,6 +17,10 @@ public class OfertaServicio {
         return ofertaRepositorio.save(oferta);
     }
 
+    public List<Oferta> obtenerTodos() {
+        return ofertaRepositorio.findAll();
+    }
+
     public List<Oferta> obtenerTodas() {
         return ofertaRepositorio.findAll();
     }

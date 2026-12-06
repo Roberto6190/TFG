@@ -20,7 +20,7 @@ public class Usuario {
     @Column(name = "EMAIL", length = 200, nullable = false, unique = true)
     private String email;
 
-    @Column(name = "NOMBRE", length = 20, nullable = false)
+    @Column(name = "NOMBRE", length = 100, nullable = false)
     private String nombre;
 
     @Column(name = "PASSWORD_HASH", length = 500, nullable = false)

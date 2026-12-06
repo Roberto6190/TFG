@@ -2,8 +2,6 @@ package com.montesibericos.backend.tablas;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.time.LocalDateTime;
-
 @Data//Usamos esto para que auto-implemente los getters y setters.
 @Entity
 @Table(name = "OFERTA")

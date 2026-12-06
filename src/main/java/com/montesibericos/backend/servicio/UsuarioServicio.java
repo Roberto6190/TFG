@@ -22,6 +22,10 @@ public class UsuarioServicio {
         return usuarioRepositorio.save(usuario);
     }
 
+    public Usuario crear(Usuario usuario) {
+        return registrar(usuario);
+    }
+
     public Usuario obtenerPorId(Long id) {
         return usuarioRepositorio.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado con id: " + id));

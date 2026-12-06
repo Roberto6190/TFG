@@ -20,7 +20,7 @@ public class Rececho {
     @Column(name = "IMAGEN", length = 200)
     private String imagen;
 
-    @Column(name = "MUNUCIPIO", length = 200)
+    @Column(name = "MUNICIPIO", length = 200)
     private String municipio;
 
     @Column(name = "PROVINCIA", length = 200, nullable = false)

@@ -17,6 +17,10 @@ public class ArmaServicio {
         return armaRepositorio.save(arma);
     }
 
+    public List<Arma> obtenerTodos() {
+        return armaRepositorio.findAll();
+    }
+
     public List<Arma> obtenerPorUsuario(Long idUsuario) {
         return armaRepositorio.findByUsuario_IdUsuario(idUsuario);
     }
