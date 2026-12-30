@@ -1,5 +1,6 @@
 package com.montesibericos.backend.controlador;
 
+import com.montesibericos.backend.dto.CambioPasswordRequest;
 import com.montesibericos.backend.seguridad.UsuarioActual;
 import com.montesibericos.backend.servicio.UsuarioServicio;
 import com.montesibericos.backend.tablas.Usuario;
@@ -23,6 +24,20 @@ public class UsuarioControlador {
     public List<Usuario> obtenerTodos() {
         usuarioActual.exigirAdmin();
         return usuarioServicio.obtenerTodos();
+    }
+
+    // Mi propio perfil: la app lo llama nada más entrar para saber quién soy
+    @GetMapping("/me")
+    public ResponseEntity<Usuario> obtenerMiPerfil() {
+        return ResponseEntity.ok(usuarioActual.obtener());
+    }
+
+    // Cambiar mi contraseña (hay que mandar la actual y la nueva)
+    @PutMapping("/me/password")
+    public ResponseEntity<Void> cambiarPassword(@RequestBody CambioPasswordRequest peticion) {
+        usuarioServicio.cambiarPassword(usuarioActual.obtener().getIdUsuario(),
+                peticion.getPasswordActual(), peticion.getPasswordNueva());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
