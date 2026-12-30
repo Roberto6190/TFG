@@ -31,7 +31,7 @@ public class Arma {
     @Column(name = "NUMERO_SERIE", nullable = false, length = 30, unique = true)
     private String numeroSerie;
 
-    @Column(name = "NOTAS", nullable = false, length = 255)
+    @Column(name = "NOTAS", nullable = true, length = 255)
     private String notas;
 
     @Column(name = "TIPO_ARMA", nullable = false, length = 20)

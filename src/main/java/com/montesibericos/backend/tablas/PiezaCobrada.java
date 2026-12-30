@@ -30,10 +30,10 @@ public class PiezaCobrada {
 
     // Coordenadas GPS capturadas automáticamente por el móvil
     @Column(name = "LATITUD")
-    private Double latitud;
+    private String latitud;
 
     @Column(name = "LONGITUD")
-    private Double longitud;
+    private String longitud;
 
     @Column(name = "NOTAS", length = 500)
     private String notas;

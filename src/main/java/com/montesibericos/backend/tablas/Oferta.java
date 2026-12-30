@@ -21,7 +21,7 @@ public class Oferta {
     @Column(name = "DIFICULTAD", length = 30, nullable = false)
     private String dificultad;
 
-    @Column(name = "IMAGEN_URL", length = 100)
+    @Column(name = "IMAGEN_URL", length = 500)
     private String imagenUrl;
 
     @Column(name = "NOMBRE", length = 200, nullable = false)
