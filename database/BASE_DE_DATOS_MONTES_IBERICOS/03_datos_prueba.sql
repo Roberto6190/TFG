@@ -115,7 +115,7 @@ VALUES (3, 'Beretta', 'A400', '12', 'BE12003C', 'Escopeta');
 -- RECECHOS DE PRUEBA
 -- ============================================================
 
-INSERT INTO RECECHO (Descripcion, Imagen, Munucipio, Provincia, Precio, Dificultad)
+INSERT INTO RECECHO (Descripcion, Imagen, Municipio, Provincia, Precio, Dificultad)
 VALUES (
     'Rececho de ciervo en zona de montaña con robledal. Terreno abrupto con buenas poblaciones de venado.',
     NULL,
@@ -125,7 +125,7 @@ VALUES (
     'Difícil'
 );
 
-INSERT INTO RECECHO (Descripcion, Imagen, Munucipio, Provincia, Precio, Dificultad)
+INSERT INTO RECECHO (Descripcion, Imagen, Municipio, Provincia, Precio, Dificultad)
 VALUES (
     'Rececho de jabalí en zona de dehesa. Terreno llano con buena visibilidad.',
     NULL,
@@ -135,7 +135,7 @@ VALUES (
     'Fácil'
 );
 
-INSERT INTO RECECHO (Descripcion, Imagen, Munucipio, Provincia, Precio, Dificultad)
+INSERT INTO RECECHO (Descripcion, Imagen, Municipio, Provincia, Precio, Dificultad)
 VALUES (
     'Rececho de corzo en zona de pinar. Ideal para trofeos selectivos.',
     NULL,

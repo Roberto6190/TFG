@@ -1,5 +1,6 @@
 package com.montesibericos.backend.tablas;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -19,6 +20,7 @@ public class Publicacion {
     // Relación con USUARIO: muchas publicaciones pertenecen a un usuario
     @ManyToOne
     @JoinColumn(name = "IDUSUARIO", nullable = false)
+    @JsonIgnoreProperties({"dni", "email", "telefono", "primerApellido", "segundoApellido", "rol"})
     private Usuario usuario;
 
     @Lob

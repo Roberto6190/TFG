@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(rutas -> rutas
                         // Login y registro: públicos
                         .requestMatchers("/api/auth/**").permitAll()
-
+                        .requestMatchers("/error").permitAll()
                         // Crear, editar y borrar ofertas y recechos: solo ADMIN
                         .requestMatchers(HttpMethod.POST, "/api/ofertas", "/api/ofertas/**",
                                 "/api/recechos", "/api/recechos/**").hasRole("ADMIN")

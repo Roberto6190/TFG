@@ -163,7 +163,7 @@ CREATE TABLE RECECHO (
     -- Municipio se escribe tal como viene del dropdown
     -- de la API de municipios de España. No tiene CHECK
     -- porque el dropdown ya garantiza que el valor es correcto.
-    Munucipio    VARCHAR2(200),
+    Municipio    VARCHAR2(200),
     Provincia    VARCHAR2(200) NOT NULL,
     Precio       NUMBER        NOT NULL,
     Dificultad   VARCHAR2(50)  NOT NULL,
