@@ -16,4 +16,7 @@ public interface PiezaCobradaRepositorio extends JpaRepository<PiezaCobrada, Lon
     List<PiezaCobrada> findByEspecie(String especie);
 
     List<PiezaCobrada> findByJornada_IdJornada(Long idJornada);
+
+    // Todas las piezas de un usuario (pasando por su jornada), para las estadisticas
+    List<PiezaCobrada> findByJornada_Usuario_IdUsuario(Long idUsuario);
 }
